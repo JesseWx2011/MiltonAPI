@@ -18,7 +18,7 @@ headers["Accept"] = "application/json"
 
 resp = requests.get(url)
 resp.json()
-resp_str = f"{json.loads(resp.json)}"
+resp_str = f"{resp.text}"
 
 with open('latest.json', 'w') as fp:
   fp.write(resp_str)
