@@ -17,7 +17,7 @@ headers = CaseInsensitiveDict()
 headers["Accept"] = "application/json"
 
 resp = requests.get(url, headers=headers)
-resp_str = f"{json.loads(resp.text)}"
+resp_str = json.loads(resp.text)
 
 with open('latest.json', 'w') as fp:
   fp.write(resp_str)
