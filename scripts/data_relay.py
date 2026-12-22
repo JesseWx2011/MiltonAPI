@@ -16,7 +16,8 @@ url = "https://api.ambientweather.net/v1/devices?applicationKey=2aea3c8c48b8481d
 headers = CaseInsensitiveDict()
 headers["Accept"] = "application/json"
 
-resp = requests.get(url, headers=headers)
+resp = requests.get(url)
+resp.json()
 resp_str = f"{json.loads(resp.json)}"
 
 with open('latest.json', 'w') as fp:
