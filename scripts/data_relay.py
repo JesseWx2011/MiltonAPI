@@ -18,7 +18,8 @@ headers["Accept"] = "application/json"
 resp = requests.get(url, headers=headers)
 
 with open('response.json', 'w') as fp:
-    fp.write(resp)
-  print(resp)
+  fp.write(resp)
+
+print(resp)
 
 # FTP part is to come!
