@@ -16,10 +16,11 @@ headers = CaseInsensitiveDict()
 headers["Accept"] = "application/json"
 
 resp = requests.get(url, headers=headers)
+resp_str = f"{resp}"
 
 with open('response.json', 'w') as fp:
-  fp.write(resp)
+  fp.write(resp_str)
 
-print(resp)
+print(resp_str)
 
 # FTP part is to come!
