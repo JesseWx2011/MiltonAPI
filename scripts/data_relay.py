@@ -33,7 +33,7 @@ ftp = FTP(host)
 ftp.connect(host)
 ftp.login(user, code)
 ftp.cwd("./data/")
-ftp.storbinary('STOR latest.json', file)
+ftp.storlines('STOR latest.json', file)
 print("Uploading radar images")
 
 ftp.quit()
