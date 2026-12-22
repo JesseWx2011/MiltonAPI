@@ -11,7 +11,7 @@ host = os.environ.get('FTP_SERVER')
 user = os.environ.get('FTP_USERNAME')
 code = os.environ.get('FTP_PASSWORD')
 
-url = "https://api.ambientweather.net/v1/devices?applicationKey=40b33f6a63754b5fb70a4d5fe557c64efcdd693597924c21986b47e71e1e68eb&apiKey=c5cc20bfdc0446aaaddd4543eb04c64c4852dcd72d1f4d5d8c7f207c1d21036a"
+url = "https://api.ambientweather.net/v1/devices?applicationKey=2aea3c8c48b8481d94bbd537be95b5f222c4f0276a794e9db3bd534899a7f3c8&apiKey=95503b27ad5748ae94898bef1b48db0ac2f1e386e64242a696b9344c1d131d50"
 
 headers = CaseInsensitiveDict()
 headers["Accept"] = "application/json"
