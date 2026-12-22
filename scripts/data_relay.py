@@ -5,6 +5,7 @@ from ftplib import FTP
 import os
 import requests
 from requests.structures import CaseInsensitiveDict
+import json
 
 host = os.environ.get('FTP_SERVER')
 user = os.environ.get('FTP_USERNAME')
@@ -16,7 +17,7 @@ headers = CaseInsensitiveDict()
 headers["Accept"] = "application/json"
 
 resp = requests.get(url, headers=headers)
-resp_str = f"{requests.json()}"
+resp_str = json.loads(resp.text)
 
 with open('response.json', 'w') as fp:
   fp.write(resp_str)
