@@ -19,9 +19,22 @@ headers["Accept"] = "application/json"
 resp = requests.get(url, headers=headers)
 resp_str = f"{json.loads(resp.text)}"
 
-with open('response.json', 'w') as fp:
+with open('latest.json', 'w') as fp:
   fp.write(resp_str)
 
 print(resp_str)
 
-# FTP part is to come!
+if not all([host, user, code]):
+  raise ValueError("Uh oh! Looks like one of the variables is either missing, or a typo was made in one of them.")
+
+file = open("./latest.json", "rb")
+
+ftp = FTP(host)
+ftp.connect(host)
+ftp.login(user, code)
+ftp.cwd("./data/")
+ftp.storbinary('STOR latest.json', file)
+print("Uploading radar images")
+
+ftp.quit()
+ftp.close()
