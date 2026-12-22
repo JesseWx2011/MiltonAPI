@@ -4,7 +4,7 @@
 from ftplib import FTP
 import os
 import requests
-
+from requests.structures import CaseInsensitiveDict
 
 host = os.environ.get('FTP_SERVER')
 user = os.environ.get('FTP_USERNAME')
